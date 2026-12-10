@@ -1,9 +1,13 @@
+
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [],
   selector: 'app-servicos',
-  styleUrl: './servicos.css',
+  standalone: true,
+  imports: [RouterLink],
   templateUrl: './servicos.html',
+  styleUrl: './servicos.css'
 })
-export class Servicos {}
+export class Servicos {
+}

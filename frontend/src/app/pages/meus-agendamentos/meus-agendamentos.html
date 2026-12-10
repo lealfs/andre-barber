@@ -19,48 +19,60 @@
 
     <div class="topo-lista">
       <h2>SEUS HORÁRIOS</h2>
+
       <a routerLink="/agendamento" class="btn-novo">
         + NOVO AGENDAMENTO
       </a>
     </div>
 
-    <div class="agendamento-card">
+    <div
+      class="agendamento-card"
+      *ngFor="let agendamento of agendamentos">
+
       <div class="informacoes">
-        <span class="status confirmado">CONFIRMADO</span>
-        <h3>Corte de cabelo</h3>
-        <p>Profissional: Andre</p>
-        <p>Data: 15/12/2026</p>
-        <p>Horário: 14:00</p>
+
+        <span
+          class="status"
+          [ngClass]="{
+            'confirmado': agendamento.status === 'CONFIRMADO',
+            'pendente': agendamento.status === 'PENDENTE'
+          }">
+          {{ agendamento.status }}
+        </span>
+
+        <h3>{{ agendamento.servico }}</h3>
+
+        <p>Profissional: {{ agendamento.profissional }}</p>
+        <p>Data: {{ agendamento.data }}</p>
+        <p>Horário: {{ agendamento.horario }}</p>
+
       </div>
 
       <div class="detalhes">
-        <span>R$ 35,00</span>
-        <button type="button" class="btn-cancelar">
+
+        <span>{{ agendamento.preco }}</span>
+
+        <button
+          type="button"
+          class="btn-cancelar"
+          (click)="cancelarAgendamento(agendamento.id)">
           CANCELAR
         </button>
+
       </div>
+
     </div>
 
-    <div class="agendamento-card">
-      <div class="informacoes">
-        <span class="status pendente">PENDENTE</span>
-        <h3>Combo completo</h3>
-        <p>Profissional: Andre</p>
-        <p>Data: 20/12/2026</p>
-        <p>Horário: 10:00</p>
-      </div>
+    <div
+      class="sem-agendamentos"
+      *ngIf="agendamentos.length === 0">
 
-      <div class="detalhes">
-        <span>R$ 60,00</span>
-        <button type="button" class="btn-cancelar">
-          CANCELAR
-        </button>
-      </div>
-    </div>
+      <h3>NENHUM AGENDAMENTO ENCONTRADO</h3>
 
-    <div class="sem-agendamentos">
-      <p>Precisa de outro horário?</p>
+      <p>Você não possui horários agendados no momento.</p>
+
       <a routerLink="/agendamento">AGENDAR AGORA</a>
+
     </div>
 
   </section>

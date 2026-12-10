@@ -1,15 +1,15 @@
 
-
 <header class="navbar">
-  <a href="#inicio" class="logo">
+  <a routerLink="/home" fragment="inicio" class="logo">
     ANDRE<span>BARBER</span>
   </a>
 
   <nav>
-    <a href="#inicio">Início</a>
-    <a href="#sobre">Sobre</a>
-    <a href="#servicos">Serviços</a>
-    <a href="#contato">Contato</a>
+    <a routerLink="/home" fragment="inicio">Início</a>
+    <a routerLink="/home" fragment="sobre">Sobre</a>
+    <a routerLink="/home" fragment="servicos">Serviços</a>
+    <a routerLink="/home" fragment="contato">Contato</a>
+    <a routerLink="/meus-agendamentos">Meus agendamentos</a>
   </nav>
 
   <div class="menu-acoes">
@@ -26,7 +26,6 @@
     </a>
   </div>
 </header>
-
 
 <main>
   <section class="hero" id="inicio">
@@ -92,7 +91,9 @@
         serviços realizados com atenção aos detalhes.
       </p>
 
-      <a href="#contato" class="btn-principal">FALE CONOSCO</a>
+      <a routerLink="/home" fragment="contato" class="btn-principal">
+        FALE CONOSCO
+      </a>
     </div>
   </section>
 
@@ -150,6 +151,7 @@
     <span class="subtitle">SEU PRÓXIMO VISUAL COMEÇA AQUI</span>
     <h2>SEU HORÁRIO ESTÁ ESPERANDO POR VOCÊ.</h2>
     <p>Escolha seu serviço e agende seu próximo atendimento.</p>
+
     <a routerLink="/agendamento" class="btn-principal">
       QUERO AGENDAR
     </a>
@@ -165,9 +167,9 @@
 
     <div>
       <h3>NAVEGAÇÃO</h3>
-      <a href="#inicio">Início</a>
-      <a href="#sobre">Sobre</a>
-      <a href="#servicos">Serviços</a>
+      <a routerLink="/home" fragment="inicio">Início</a>
+      <a routerLink="/home" fragment="sobre">Sobre</a>
+      <a routerLink="/home" fragment="servicos">Serviços</a>
     </div>
 
     <div>

@@ -1,1 +1,72 @@
-<p>servicos works!</p>
+
+<header class="header">
+  <a routerLink="/home" class="logo">ANDRE<span>BARBER</span></a>
+
+  <nav>
+    <a routerLink="/home">Início</a>
+    <a routerLink="/servicos" class="ativo">Serviços</a>
+    <a routerLink="/agendamento">Agendamento</a>
+    <a routerLink="/login">Entrar</a>
+  </nav>
+</header>
+
+<main>
+  <section class="titulo">
+    <span class="subtitulo">QUALIDADE E ESTILO</span>
+    <h1>NOSSOS <span>SERVIÇOS</span></h1>
+    <p>Conheça nossos serviços e escolha o cuidado ideal para você.</p>
+  </section>
+
+  <section class="servicos-container">
+
+    <article class="servico-card">
+      <div class="servico-imagem corte"></div>
+      <div class="servico-info">
+        <h2>Corte de Cabelo</h2>
+        <p>Cortes modernos e tradicionais, feitos com atenção aos detalhes.</p>
+        <div class="detalhes">
+          <span>30 minutos</span>
+          <strong>R$ 35,00</strong>
+        </div>
+        <a routerLink="/agendamento">AGENDAR HORÁRIO</a>
+      </div>
+    </article>
+
+    <article class="servico-card">
+      <div class="servico-imagem barba"></div>
+      <div class="servico-info">
+        <h2>Barba</h2>
+        <p>Modelagem e acabamento para manter sua barba alinhada.</p>
+        <div class="detalhes">
+          <span>25 minutos</span>
+          <strong>R$ 25,00</strong>
+        </div>
+        <a routerLink="/agendamento">AGENDAR HORÁRIO</a>
+      </div>
+    </article>
+
+    <article class="servico-card">
+      <div class="servico-imagem combo"></div>
+      <div class="servico-info">
+        <h2>Corte + Barba</h2>
+        <p>Uma experiência completa para renovar seu visual.</p>
+        <div class="detalhes">
+          <span>50 minutos</span>
+          <strong>R$ 60,00</strong>
+        </div>
+        <a routerLink="/agendamento">AGENDAR HORÁRIO</a>
+      </div>
+    </article>
+
+  </section>
+
+  <section class="chamada">
+    <h2>SEU ESTILO MERECE O MELHOR</h2>
+    <p>Agende seu horário e venha conhecer nossos serviços.</p>
+    <a routerLink="/agendamento">FAZER AGENDAMENTO</a>
+  </section>
+</main>
+
+<footer>
+  <p>© 2026 ANDRE BARBER — TODOS OS DIREITOS RESERVADOS.</p>
+</footer>

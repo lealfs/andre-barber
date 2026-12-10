@@ -18,14 +18,19 @@
         <p>Preencha seus dados para começar.</p>
       </div>
 
-      <form>
+      <form #cadastroForm="ngForm"
+            (ngSubmit)="criarConta(cadastroForm)">
+
         <div class="campo">
           <label for="nome">Nome completo</label>
           <input
             type="text"
             id="nome"
+            name="nome"
             placeholder="Digite seu nome completo"
-          >
+            [(ngModel)]="dados.nome"
+            required
+            minlength="3">
         </div>
 
         <div class="campo">
@@ -33,8 +38,11 @@
           <input
             type="email"
             id="email"
+            name="email"
             placeholder="Digite seu e-mail"
-          >
+            [(ngModel)]="dados.email"
+            required
+            email>
         </div>
 
         <div class="campo">
@@ -42,8 +50,11 @@
           <input
             type="tel"
             id="telefone"
+            name="telefone"
             placeholder="(71) 99999-9999"
-          >
+            [(ngModel)]="dados.telefone"
+            pattern="[0-9() +\-]{10,20}"
+            required>
         </div>
 
         <div class="campo">
@@ -51,8 +62,11 @@
           <input
             type="password"
             id="senha"
+            name="senha"
             placeholder="Crie uma senha"
-          >
+            [(ngModel)]="dados.senha"
+            required
+            minlength="8">
         </div>
 
         <div class="campo">
@@ -60,13 +74,32 @@
           <input
             type="password"
             id="confirmarSenha"
+            name="confirmarSenha"
             placeholder="Digite sua senha novamente"
-          >
+            [(ngModel)]="dados.confirmarSenha"
+            required
+            minlength="8">
         </div>
 
-        <button type="button" class="btn-cadastro">
+        <p class="erro-cadastro"
+           [hidden]="!cadastroForm.submitted || cadastroForm.valid">
+          Preencha corretamente todos os campos obrigatórios.
+        </p>
+
+        <p class="erro-cadastro" [hidden]="!senhaDivergente">
+          As senhas não são iguais. Verifique e tente novamente.
+        </p>
+
+        <button type="submit" class="btn-cadastro">
           CRIAR MINHA CONTA
         </button>
+
+        <div class="sucesso-cadastro" [hidden]="!cadastroConcluido">
+          <h3>Cadastro concluído!</h3>
+          <p>Seus dados foram validados com sucesso.</p>
+          <p>Esta é uma confirmação demonstrativa. Sua conta ainda não foi salva no servidor.</p>
+        </div>
+
       </form>
 
       <div class="login-link">

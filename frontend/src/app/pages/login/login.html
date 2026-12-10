@@ -18,14 +18,19 @@
         <p>Acesse sua conta para continuar.</p>
       </div>
 
-      <form>
+      <form #loginForm="ngForm"
+            (ngSubmit)="entrar(loginForm)">
+
         <div class="campo">
           <label for="email">E-mail</label>
           <input
             type="email"
             id="email"
+            name="email"
             placeholder="Digite seu e-mail"
-          >
+            [(ngModel)]="dados.email"
+            required
+            email>
         </div>
 
         <div class="campo">
@@ -33,13 +38,28 @@
           <input
             type="password"
             id="senha"
+            name="senha"
             placeholder="Digite sua senha"
-          >
+            [(ngModel)]="dados.senha"
+            required
+            minlength="8">
         </div>
 
-        <button type="button" class="btn-login">
+        <p class="erro-login"
+           [hidden]="!loginForm.submitted || loginForm.valid">
+          Informe um e-mail válido e uma senha com pelo menos 8 caracteres.
+        </p>
+
+        <button type="submit" class="btn-login">
           ENTRAR
         </button>
+
+        <div class="sucesso-login" [hidden]="!loginConcluido">
+          <h3>Dados validados!</h3>
+          <p>O formulário foi preenchido corretamente.</p>
+          <p>A autenticação real será realizada após a integração com o servidor.</p>
+        </div>
+
       </form>
 
       <div class="cadastro-link">
@@ -59,4 +79,3 @@
   </footer>
 
 </div>
-

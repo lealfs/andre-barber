@@ -15,68 +15,124 @@
   </div>
 
   <div class="form-container">
-    <form>
+
+    <form #formAgendamento="ngForm"
+          (ngSubmit)="confirmarAgendamento(formAgendamento)">
+
       <h2>SEUS DADOS</h2>
 
       <div class="campo">
         <label for="nome">Nome completo</label>
-        <input type="text" id="nome" placeholder="Digite seu nome">
+        <input
+          type="text"
+          id="nome"
+          name="nome"
+          placeholder="Digite seu nome"
+          [(ngModel)]="dados.nome"
+          required
+          minlength="3">
       </div>
 
       <div class="campo">
         <label for="telefone">WhatsApp</label>
-        <input type="tel" id="telefone" placeholder="(71) 99999-9999">
+        <input
+          type="tel"
+          id="telefone"
+          name="telefone"
+          placeholder="(71) 99999-9999"
+          [(ngModel)]="dados.telefone"
+          pattern="[0-9() +\-]{10,20}"
+          required>
       </div>
 
       <h2>DETALHES DO SERVIÇO</h2>
 
       <div class="campo">
         <label for="servico">Escolha o serviço</label>
-        <select id="servico">
+        <select
+          id="servico"
+          name="servico"
+          [(ngModel)]="dados.servico"
+          required>
+
           <option value="">Selecione um serviço</option>
-          <option value="corte">Corte de cabelo</option>
-          <option value="barba">Barba</option>
-          <option value="combo">Combo completo</option>
+          <option value="Corte de cabelo">Corte de cabelo</option>
+          <option value="Barba">Barba</option>
+          <option value="Combo completo">Combo completo</option>
         </select>
       </div>
 
       <div class="campo">
         <label for="profissional">Escolha o profissional</label>
-        <select id="profissional">
+        <select
+          id="profissional"
+          name="profissional"
+          [(ngModel)]="dados.profissional"
+          required>
+
           <option value="">Selecione um profissional</option>
-          <option value="andre">Andre</option>
-          <option value="profissional2">Profissional 02</option>
+          <option value="Andre">Andre</option>
+          <option value="Profissional 02">Profissional 02</option>
         </select>
       </div>
 
       <div class="campo">
         <label for="data">Data do atendimento</label>
-        <input type="date" id="data">
+        <input
+          type="date"
+          id="data"
+          name="data"
+          [(ngModel)]="dados.data"
+          [min]="dataMinima"
+          required>
       </div>
 
       <div class="campo">
         <label for="horario">Horário disponível</label>
-        <select id="horario">
+        <select
+          id="horario"
+          name="horario"
+          [(ngModel)]="dados.horario"
+          required>
+
           <option value="">Selecione um horário</option>
-          <option>08:00</option>
-          <option>09:00</option>
-          <option>10:00</option>
-          <option>11:00</option>
-          <option>13:00</option>
-          <option>14:00</option>
-          <option>15:00</option>
-          <option>16:00</option>
-          <option>17:00</option>
+          <option value="08:00">08:00</option>
+          <option value="09:00">09:00</option>
+          <option value="10:00">10:00</option>
+          <option value="11:00">11:00</option>
+          <option value="13:00">13:00</option>
+          <option value="14:00">14:00</option>
+          <option value="15:00">15:00</option>
+          <option value="16:00">16:00</option>
+          <option value="17:00">17:00</option>
         </select>
       </div>
 
-      <button type="button" class="btn-confirmar">
+      <p class="erro-formulario"
+         [hidden]="!formAgendamento.submitted || formAgendamento.valid">
+        Preencha corretamente todos os campos obrigatórios.
+      </p>
+
+      <button
+        type="submit"
+        class="btn-confirmar">
         CONFIRMAR AGENDAMENTO
       </button>
 
+      <div class="sucesso" [hidden]="!enviado">
+        <h3>Agendamento recebido!</h3>
+        <p><strong>Nome:</strong> {{ dados.nome }}</p>
+        <p><strong>Serviço:</strong> {{ dados.servico }}</p>
+        <p><strong>Profissional:</strong> {{ dados.profissional }}</p>
+        <p><strong>Data:</strong> {{ dados.data }}</p>
+        <p><strong>Horário:</strong> {{ dados.horario }}</p>
+        <p>Esta é uma confirmação demonstrativa. O horário ainda não foi reservado no servidor.</p>
+      </div>
+
       <p class="aviso">
-        O agendamento será integrado ao sistema de reservas posteriormente.
+        Preencha todos os campos para solicitar seu agendamento.
       </p>
+
     </form>
   </div>
 </main>

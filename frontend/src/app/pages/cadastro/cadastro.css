@@ -1,24 +1,39 @@
 
-:host {
-  display: block;
-  min-height: 100vh;
+/* CONFIGURAÇÕES GERAIS */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
+:host {
+  display: block;
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* PÁGINA */
 .cadastro-page {
+  width: 100%;
   min-height: 100vh;
   background: #101010;
   color: #fff;
   display: flex;
   flex-direction: column;
+  font-family: Arial, sans-serif;
 }
 
+/* CABEÇALHO */
 .navbar {
-  height: 85px;
-  padding: 0 8%;
+  min-height: 85px;
+  padding: 15px 8%;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 20px;
   border-bottom: 1px solid #292929;
+  background: #080808;
 }
 
 .logo {
@@ -27,6 +42,7 @@
   font-size: 25px;
   font-weight: 800;
   letter-spacing: 2px;
+  white-space: nowrap;
 }
 
 .logo span {
@@ -39,10 +55,17 @@
   font-size: 12px;
   font-weight: bold;
   letter-spacing: 1px;
+  transition: .3s;
 }
 
+.voltar:hover {
+  color: #e0bd79;
+}
+
+/* ÁREA DE CADASTRO */
 .cadastro-container {
   flex: 1;
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -58,6 +81,7 @@
   border-radius: 8px;
 }
 
+/* TÍTULO */
 .cadastro-titulo {
   text-align: center;
   margin-bottom: 32px;
@@ -72,6 +96,7 @@
 .cadastro-titulo h1 {
   font-size: 29px;
   margin: 15px 0;
+  line-height: 1.3;
 }
 
 .cadastro-titulo h1 span {
@@ -81,8 +106,10 @@
 .cadastro-titulo p {
   color: #aaa;
   font-size: 14px;
+  line-height: 1.6;
 }
 
+/* CAMPOS */
 .campo {
   display: flex;
   flex-direction: column;
@@ -96,6 +123,8 @@
 }
 
 .campo input {
+  width: 100%;
+  min-width: 0;
   padding: 14px;
   background: #101010;
   color: #fff;
@@ -103,12 +132,15 @@
   border-radius: 4px;
   outline: none;
   font-size: 14px;
+  font-family: Arial, sans-serif;
+  transition: border-color .3s;
 }
 
 .campo input:focus {
   border-color: #c9a45c;
 }
 
+/* BOTÃO */
 .btn-cadastro {
   width: 100%;
   padding: 16px;
@@ -120,13 +152,15 @@
   font-weight: bold;
   letter-spacing: 1px;
   cursor: pointer;
-  transition: 0.3s;
+  transition: .3s;
 }
 
 .btn-cadastro:hover {
   background: #e0bd79;
+  transform: translateY(-2px);
 }
 
+/* LINK PARA LOGIN */
 .login-link {
   text-align: center;
   margin-top: 27px;
@@ -136,6 +170,7 @@
   color: #aaa;
   font-size: 13px;
   margin-bottom: 10px;
+  line-height: 1.5;
 }
 
 .login-link a {
@@ -143,26 +178,125 @@
   font-size: 13px;
   font-weight: bold;
   text-decoration: none;
+  transition: .3s;
 }
 
+.login-link a:hover {
+  color: #e0bd79;
+}
+
+/* MENSAGENS */
+.erro-cadastro {
+  color: #ff7777;
+  font-size: 13px;
+  margin: 12px 0;
+  line-height: 1.5;
+}
+
+.erro-cadastro[hidden],
+.sucesso-cadastro[hidden] {
+  display: none;
+}
+
+.sucesso-cadastro {
+  background: #18251b;
+  border: 1px solid #4b8756;
+  padding: 20px;
+  margin-top: 20px;
+  color: #fff;
+  border-radius: 4px;
+}
+
+.sucesso-cadastro h3 {
+  color: #83c98e;
+  margin-bottom: 10px;
+}
+
+.sucesso-cadastro p {
+  font-size: 13px;
+  line-height: 1.6;
+  margin-top: 8px;
+}
+
+/* RODAPÉ */
 footer {
   padding: 25px;
   text-align: center;
   border-top: 1px solid #292929;
   color: #777;
   font-size: 12px;
+  line-height: 1.6;
 }
 
+/* TABLETS */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 18px 5%;
+  }
+
+  .cadastro-card {
+    max-width: 460px;
+  }
+}
+
+/* CELULARES */
 @media (max-width: 600px) {
   .navbar {
-    padding: 0 5%;
+    min-height: 75px;
+    padding: 18px 5%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
   }
 
   .logo {
-    font-size: 20px;
+    font-size: 21px;
+  }
+
+  .voltar {
+    font-size: 11px;
+  }
+
+  .cadastro-container {
+    padding: 40px 15px;
   }
 
   .cadastro-card {
     padding: 30px 22px;
+  }
+
+  .cadastro-titulo {
+    margin-bottom: 27px;
+  }
+
+  .cadastro-titulo h1 {
+    font-size: 26px;
+  }
+
+  .campo input {
+    padding: 14px;
+  }
+
+  .btn-cadastro {
+    padding: 15px;
+  }
+}
+
+/* CELULARES PEQUENOS */
+@media (max-width: 380px) {
+  .logo {
+    font-size: 19px;
+  }
+
+  .cadastro-card {
+    padding: 25px 17px;
+  }
+
+  .cadastro-titulo h1 {
+    font-size: 23px;
+  }
+
+  .subtitle {
+    font-size: 10px;
   }
 }

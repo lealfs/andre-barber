@@ -1,18 +1,31 @@
 
+/* CONFIGURAÇÕES GERAIS */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
 :host {
   display: block;
+  width: 100%;
   min-height: 100vh;
   background: #101010;
   color: #fff;
+  overflow-x: hidden;
+  font-family: Arial, sans-serif;
 }
 
+/* CABEÇALHO */
 .navbar {
-  height: 85px;
-  padding: 0 8%;
+  min-height: 85px;
+  padding: 15px 8%;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 20px;
   border-bottom: 1px solid #292929;
+  background: #080808;
 }
 
 .logo {
@@ -21,6 +34,7 @@
   font-size: 25px;
   font-weight: 800;
   letter-spacing: 2px;
+  white-space: nowrap;
 }
 
 .logo span {
@@ -32,13 +46,22 @@
   text-decoration: none;
   font-size: 12px;
   font-weight: bold;
+  letter-spacing: 1px;
+  transition: .3s;
 }
 
+.voltar:hover {
+  color: #e0bd79;
+}
+
+/* PÁGINA */
 .pagina-agendamentos {
+  width: 100%;
   min-height: 75vh;
   padding: 65px 20px 90px;
 }
 
+/* TÍTULO */
 .titulo {
   text-align: center;
   margin-bottom: 55px;
@@ -53,6 +76,7 @@
 .titulo h1 {
   font-size: 36px;
   margin: 15px 0;
+  line-height: 1.3;
 }
 
 .titulo h1 span {
@@ -61,13 +85,18 @@
 
 .titulo p {
   color: #aaa;
+  font-size: 14px;
+  line-height: 1.6;
 }
 
+/* CONTEÚDO */
 .conteudo {
+  width: 100%;
   max-width: 850px;
-  margin: auto;
+  margin: 0 auto;
 }
 
+/* TOPO DA LISTA */
 .topo-lista {
   display: flex;
   justify-content: space-between;
@@ -82,6 +111,7 @@
 }
 
 .btn-novo {
+  display: inline-block;
   padding: 12px 18px;
   background: #c9a45c;
   color: #111;
@@ -89,20 +119,35 @@
   font-size: 11px;
   font-weight: bold;
   border-radius: 4px;
+  transition: .3s;
+  text-align: center;
 }
 
+.btn-novo:hover {
+  background: #e0bd79;
+  transform: translateY(-2px);
+}
+
+/* CARDS DE AGENDAMENTO */
 .agendamento-card {
+  width: 100%;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 20px;
+  gap: 25px;
   padding: 28px;
   margin-bottom: 18px;
   background: #191919;
   border: 1px solid #333;
   border-radius: 6px;
+  transition: border-color .3s;
 }
 
+.agendamento-card:hover {
+  border-color: #66522f;
+}
+
+/* STATUS */
 .status {
   display: inline-block;
   font-size: 10px;
@@ -119,22 +164,31 @@
   color: #e0bd79;
 }
 
+/* INFORMAÇÕES */
+.informacoes {
+  min-width: 0;
+}
+
 .informacoes h3 {
   font-size: 19px;
   margin: 0 0 15px;
+  overflow-wrap: anywhere;
 }
 
 .informacoes p {
   color: #aaa;
   font-size: 13px;
   margin: 7px 0;
+  line-height: 1.5;
 }
 
+/* DETALHES E BOTÕES */
 .detalhes {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
   gap: 18px;
+  flex-shrink: 0;
 }
 
 .detalhes span {
@@ -152,60 +206,149 @@
   font-size: 10px;
   font-weight: bold;
   cursor: pointer;
+  transition: .3s;
 }
 
 .btn-cancelar:hover {
   background: #402020;
 }
 
+/* ESTADO VAZIO */
 .sem-agendamentos {
   text-align: center;
   margin-top: 40px;
+  padding: 35px 20px;
   color: #aaa;
+  background: #191919;
+  border: 1px solid #333;
+  border-radius: 6px;
+  line-height: 1.6;
 }
 
 .sem-agendamentos a {
   display: inline-block;
-  margin-top: 10px;
+  margin-top: 15px;
   color: #c9a45c;
   text-decoration: none;
   font-size: 12px;
   font-weight: bold;
 }
 
+.sem-agendamentos a:hover {
+  color: #e0bd79;
+}
+
+/* RODAPÉ */
 footer {
   padding: 25px;
   text-align: center;
   border-top: 1px solid #292929;
   color: #777;
   font-size: 12px;
+  line-height: 1.6;
 }
 
+/* TABLETS */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 18px 5%;
+  }
+
+  .pagina-agendamentos {
+    padding: 55px 20px 70px;
+  }
+
+  .agendamento-card {
+    padding: 23px;
+    gap: 18px;
+  }
+}
+
+/* CELULARES */
 @media (max-width: 600px) {
   .navbar {
-    padding: 0 5%;
+    min-height: 75px;
+    padding: 18px 5%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
   }
 
   .logo {
-    font-size: 20px;
+    font-size: 21px;
+  }
+
+  .voltar {
+    font-size: 11px;
+  }
+
+  .pagina-agendamentos {
+    padding: 45px 15px 60px;
+  }
+
+  .titulo {
+    margin-bottom: 38px;
   }
 
   .titulo h1 {
     font-size: 27px;
   }
 
+  .titulo p {
+    font-size: 13px;
+  }
+
   .topo-lista {
     align-items: flex-start;
     flex-direction: column;
+    gap: 15px;
   }
 
   .agendamento-card {
     align-items: flex-start;
     flex-direction: column;
+    padding: 22px 18px;
+    gap: 22px;
+  }
+
+  .informacoes h3 {
+    font-size: 17px;
   }
 
   .detalhes {
     width: 100%;
     align-items: flex-start;
+    gap: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #333;
+  }
+
+  .btn-cancelar {
+    width: 100%;
+    padding: 12px;
+  }
+}
+
+/* CELULARES PEQUENOS */
+@media (max-width: 380px) {
+  .logo {
+    font-size: 19px;
+  }
+
+  .titulo h1 {
+    font-size: 24px;
+  }
+
+  .subtitle {
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  .topo-lista h2 {
+    font-size: 15px;
+  }
+
+  .agendamento-card {
+    padding: 18px 15px;
   }
 }

@@ -1,24 +1,39 @@
 
-:host {
-  display: block;
-  min-height: 100vh;
+/* CONFIGURAÇÕES GERAIS */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
+:host {
+  display: block;
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* PÁGINA */
 .login-page {
+  width: 100%;
   min-height: 100vh;
   background: #101010;
   color: #fff;
   display: flex;
   flex-direction: column;
+  font-family: Arial, sans-serif;
 }
 
+/* CABEÇALHO */
 .navbar {
-  height: 85px;
-  padding: 0 8%;
+  min-height: 85px;
+  padding: 15px 8%;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 20px;
   border-bottom: 1px solid #292929;
+  background: #080808;
 }
 
 .logo {
@@ -27,6 +42,7 @@
   font-size: 25px;
   font-weight: 800;
   letter-spacing: 2px;
+  white-space: nowrap;
 }
 
 .logo span {
@@ -39,10 +55,17 @@
   font-size: 12px;
   font-weight: bold;
   letter-spacing: 1px;
+  transition: .3s;
 }
 
+.voltar:hover {
+  color: #e0bd79;
+}
+
+/* ÁREA DE LOGIN */
 .login-container {
   flex: 1;
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -58,6 +81,7 @@
   border-radius: 8px;
 }
 
+/* TÍTULO */
 .login-titulo {
   text-align: center;
   margin-bottom: 35px;
@@ -72,6 +96,7 @@
 .login-titulo h1 {
   font-size: 29px;
   margin: 15px 0;
+  line-height: 1.3;
 }
 
 .login-titulo h1 span {
@@ -81,8 +106,10 @@
 .login-titulo p {
   color: #aaa;
   font-size: 14px;
+  line-height: 1.6;
 }
 
+/* CAMPOS */
 .campo {
   display: flex;
   flex-direction: column;
@@ -96,6 +123,8 @@
 }
 
 .campo input {
+  width: 100%;
+  min-width: 0;
   padding: 15px;
   background: #101010;
   color: #fff;
@@ -103,12 +132,15 @@
   border-radius: 4px;
   outline: none;
   font-size: 14px;
+  font-family: Arial, sans-serif;
+  transition: border-color .3s;
 }
 
 .campo input:focus {
   border-color: #c9a45c;
 }
 
+/* BOTÃO */
 .btn-login {
   width: 100%;
   padding: 16px;
@@ -120,13 +152,15 @@
   font-weight: bold;
   letter-spacing: 1px;
   cursor: pointer;
-  transition: 0.3s;
+  transition: .3s;
 }
 
 .btn-login:hover {
   background: #e0bd79;
+  transform: translateY(-2px);
 }
 
+/* CADASTRO */
 .cadastro-link {
   text-align: center;
   margin-top: 28px;
@@ -136,6 +170,7 @@
   color: #aaa;
   font-size: 13px;
   margin-bottom: 10px;
+  line-height: 1.5;
 }
 
 .cadastro-link a {
@@ -143,8 +178,14 @@
   font-size: 13px;
   font-weight: bold;
   text-decoration: none;
+  transition: .3s;
 }
 
+.cadastro-link a:hover {
+  color: #e0bd79;
+}
+
+/* AGENDAMENTO */
 .agendar-link {
   display: block;
   text-align: center;
@@ -152,30 +193,126 @@
   color: #888;
   font-size: 12px;
   text-decoration: none;
+  transition: .3s;
 }
 
 .agendar-link:hover {
   color: #c9a45c;
 }
 
+/* MENSAGENS */
+.erro-login {
+  color: #ff7777;
+  font-size: 13px;
+  margin: 12px 0;
+  line-height: 1.5;
+}
+
+.erro-login[hidden],
+.sucesso-login[hidden] {
+  display: none;
+}
+
+.sucesso-login {
+  background: #18251b;
+  border: 1px solid #4b8756;
+  padding: 20px;
+  margin-top: 20px;
+  color: #fff;
+  border-radius: 4px;
+}
+
+.sucesso-login h3 {
+  color: #83c98e;
+  margin-bottom: 10px;
+}
+
+.sucesso-login p {
+  font-size: 13px;
+  line-height: 1.6;
+  margin-top: 8px;
+}
+
+/* RODAPÉ */
 footer {
   padding: 25px;
   text-align: center;
   border-top: 1px solid #292929;
   color: #777;
   font-size: 12px;
+  line-height: 1.6;
 }
 
+/* TABLETS */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 18px 5%;
+  }
+
+  .login-card {
+    max-width: 450px;
+  }
+}
+
+/* CELULARES */
 @media (max-width: 600px) {
   .navbar {
-    padding: 0 5%;
+    min-height: 75px;
+    padding: 18px 5%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
   }
 
   .logo {
-    font-size: 20px;
+    font-size: 21px;
+  }
+
+  .voltar {
+    font-size: 11px;
+  }
+
+  .login-container {
+    padding: 40px 15px;
   }
 
   .login-card {
     padding: 30px 22px;
+  }
+
+  .login-titulo {
+    margin-bottom: 28px;
+  }
+
+  .login-titulo h1 {
+    font-size: 26px;
+  }
+
+  .campo input {
+    padding: 14px;
+  }
+
+  .btn-login {
+    padding: 15px;
+  }
+}
+
+/* CELULARES PEQUENOS */
+@media (max-width: 380px) {
+  .logo {
+    font-size: 19px;
+  }
+
+  .login-card {
+    padding: 25px 17px;
+  }
+
+  .login-titulo h1 {
+    font-size: 23px;
+  }
+
+  .subtitle {
+    font-size: 10px;
+    letter-spacing: 2px;
   }
 }
