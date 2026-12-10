@@ -1,0 +1,168 @@
+
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.cadastro-page {
+  min-height: 100vh;
+  background: #101010;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+}
+
+.navbar {
+  height: 85px;
+  padding: 0 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #292929;
+}
+
+.logo {
+  color: #fff;
+  text-decoration: none;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.logo span {
+  color: #c9a45c;
+}
+
+.voltar {
+  color: #c9a45c;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.cadastro-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 55px 20px;
+}
+
+.cadastro-card {
+  width: 100%;
+  max-width: 480px;
+  padding: 40px;
+  background: #191919;
+  border: 1px solid #333;
+  border-radius: 8px;
+}
+
+.cadastro-titulo {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.subtitle {
+  color: #c9a45c;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.cadastro-titulo h1 {
+  font-size: 29px;
+  margin: 15px 0;
+}
+
+.cadastro-titulo h1 span {
+  color: #c9a45c;
+}
+
+.cadastro-titulo p {
+  color: #aaa;
+  font-size: 14px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 18px;
+}
+
+.campo label {
+  font-size: 13px;
+  margin-bottom: 8px;
+  color: #ddd;
+}
+
+.campo input {
+  padding: 14px;
+  background: #101010;
+  color: #fff;
+  border: 1px solid #383838;
+  border-radius: 4px;
+  outline: none;
+  font-size: 14px;
+}
+
+.campo input:focus {
+  border-color: #c9a45c;
+}
+
+.btn-cadastro {
+  width: 100%;
+  padding: 16px;
+  margin-top: 12px;
+  background: #c9a45c;
+  color: #111;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-cadastro:hover {
+  background: #e0bd79;
+}
+
+.login-link {
+  text-align: center;
+  margin-top: 27px;
+}
+
+.login-link p {
+  color: #aaa;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.login-link a {
+  color: #c9a45c;
+  font-size: 13px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+footer {
+  padding: 25px;
+  text-align: center;
+  border-top: 1px solid #292929;
+  color: #777;
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    padding: 0 5%;
+  }
+
+  .logo {
+    font-size: 20px;
+  }
+
+  .cadastro-card {
+    padding: 30px 22px;
+  }
+}

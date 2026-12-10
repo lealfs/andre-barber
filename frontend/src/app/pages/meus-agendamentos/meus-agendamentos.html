@@ -1,0 +1,72 @@
+
+<header class="navbar">
+  <a routerLink="/home" class="logo">
+    ANDRE<span>BARBER</span>
+  </a>
+
+  <a routerLink="/home" class="voltar">VOLTAR AO INÍCIO</a>
+</header>
+
+<main class="pagina-agendamentos">
+
+  <section class="titulo">
+    <span class="subtitle">ÁREA DO CLIENTE</span>
+    <h1>MEUS <span>AGENDAMENTOS</span></h1>
+    <p>Acompanhe seus horários e serviços agendados.</p>
+  </section>
+
+  <section class="conteudo">
+
+    <div class="topo-lista">
+      <h2>SEUS HORÁRIOS</h2>
+      <a routerLink="/agendamento" class="btn-novo">
+        + NOVO AGENDAMENTO
+      </a>
+    </div>
+
+    <div class="agendamento-card">
+      <div class="informacoes">
+        <span class="status confirmado">CONFIRMADO</span>
+        <h3>Corte de cabelo</h3>
+        <p>Profissional: Andre</p>
+        <p>Data: 15/12/2026</p>
+        <p>Horário: 14:00</p>
+      </div>
+
+      <div class="detalhes">
+        <span>R$ 35,00</span>
+        <button type="button" class="btn-cancelar">
+          CANCELAR
+        </button>
+      </div>
+    </div>
+
+    <div class="agendamento-card">
+      <div class="informacoes">
+        <span class="status pendente">PENDENTE</span>
+        <h3>Combo completo</h3>
+        <p>Profissional: Andre</p>
+        <p>Data: 20/12/2026</p>
+        <p>Horário: 10:00</p>
+      </div>
+
+      <div class="detalhes">
+        <span>R$ 60,00</span>
+        <button type="button" class="btn-cancelar">
+          CANCELAR
+        </button>
+      </div>
+    </div>
+
+    <div class="sem-agendamentos">
+      <p>Precisa de outro horário?</p>
+      <a routerLink="/agendamento">AGENDAR AGORA</a>
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  © 2026 Andre Barber. Todos os direitos reservados.
+</footer>

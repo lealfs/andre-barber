@@ -1,0 +1,211 @@
+
+:host {
+  display: block;
+  min-height: 100vh;
+  background: #101010;
+  color: #fff;
+}
+
+.navbar {
+  height: 85px;
+  padding: 0 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #292929;
+}
+
+.logo {
+  color: #fff;
+  text-decoration: none;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.logo span {
+  color: #c9a45c;
+}
+
+.voltar {
+  color: #c9a45c;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.pagina-agendamentos {
+  min-height: 75vh;
+  padding: 65px 20px 90px;
+}
+
+.titulo {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.subtitle {
+  color: #c9a45c;
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+.titulo h1 {
+  font-size: 36px;
+  margin: 15px 0;
+}
+
+.titulo h1 span {
+  color: #c9a45c;
+}
+
+.titulo p {
+  color: #aaa;
+}
+
+.conteudo {
+  max-width: 850px;
+  margin: auto;
+}
+
+.topo-lista {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.topo-lista h2 {
+  font-size: 17px;
+  letter-spacing: 2px;
+}
+
+.btn-novo {
+  padding: 12px 18px;
+  background: #c9a45c;
+  color: #111;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: bold;
+  border-radius: 4px;
+}
+
+.agendamento-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 28px;
+  margin-bottom: 18px;
+  background: #191919;
+  border: 1px solid #333;
+  border-radius: 6px;
+}
+
+.status {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.confirmado {
+  color: #75c98b;
+}
+
+.pendente {
+  color: #e0bd79;
+}
+
+.informacoes h3 {
+  font-size: 19px;
+  margin: 0 0 15px;
+}
+
+.informacoes p {
+  color: #aaa;
+  font-size: 13px;
+  margin: 7px 0;
+}
+
+.detalhes {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 18px;
+}
+
+.detalhes span {
+  color: #c9a45c;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.btn-cancelar {
+  background: transparent;
+  color: #d77b7b;
+  border: 1px solid #704040;
+  padding: 10px 15px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-cancelar:hover {
+  background: #402020;
+}
+
+.sem-agendamentos {
+  text-align: center;
+  margin-top: 40px;
+  color: #aaa;
+}
+
+.sem-agendamentos a {
+  display: inline-block;
+  margin-top: 10px;
+  color: #c9a45c;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+footer {
+  padding: 25px;
+  text-align: center;
+  border-top: 1px solid #292929;
+  color: #777;
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    padding: 0 5%;
+  }
+
+  .logo {
+    font-size: 20px;
+  }
+
+  .titulo h1 {
+    font-size: 27px;
+  }
+
+  .topo-lista {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .agendamento-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .detalhes {
+    width: 100%;
+    align-items: flex-start;
+  }
+}

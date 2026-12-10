@@ -1,0 +1,86 @@
+
+<header class="navbar">
+  <a routerLink="/home" class="logo">
+    ANDRE<span>BARBER</span>
+  </a>
+
+  <a routerLink="/home" class="voltar">VOLTAR AO INÍCIO</a>
+</header>
+
+<main class="agendamento">
+  <div class="titulo">
+    <span class="subtitle">ANDRE BARBER</span>
+    <h1>AGENDE SEU <span>HORÁRIO</span></h1>
+    <p>Escolha os detalhes do seu atendimento.</p>
+  </div>
+
+  <div class="form-container">
+    <form>
+      <h2>SEUS DADOS</h2>
+
+      <div class="campo">
+        <label for="nome">Nome completo</label>
+        <input type="text" id="nome" placeholder="Digite seu nome">
+      </div>
+
+      <div class="campo">
+        <label for="telefone">WhatsApp</label>
+        <input type="tel" id="telefone" placeholder="(71) 99999-9999">
+      </div>
+
+      <h2>DETALHES DO SERVIÇO</h2>
+
+      <div class="campo">
+        <label for="servico">Escolha o serviço</label>
+        <select id="servico">
+          <option value="">Selecione um serviço</option>
+          <option value="corte">Corte de cabelo</option>
+          <option value="barba">Barba</option>
+          <option value="combo">Combo completo</option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="profissional">Escolha o profissional</label>
+        <select id="profissional">
+          <option value="">Selecione um profissional</option>
+          <option value="andre">Andre</option>
+          <option value="profissional2">Profissional 02</option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="data">Data do atendimento</label>
+        <input type="date" id="data">
+      </div>
+
+      <div class="campo">
+        <label for="horario">Horário disponível</label>
+        <select id="horario">
+          <option value="">Selecione um horário</option>
+          <option>08:00</option>
+          <option>09:00</option>
+          <option>10:00</option>
+          <option>11:00</option>
+          <option>13:00</option>
+          <option>14:00</option>
+          <option>15:00</option>
+          <option>16:00</option>
+          <option>17:00</option>
+        </select>
+      </div>
+
+      <button type="button" class="btn-confirmar">
+        CONFIRMAR AGENDAMENTO
+      </button>
+
+      <p class="aviso">
+        O agendamento será integrado ao sistema de reservas posteriormente.
+      </p>
+    </form>
+  </div>
+</main>
+
+<footer>
+  © 2026 Andre Barber. Todos os direitos reservados.
+</footer>
