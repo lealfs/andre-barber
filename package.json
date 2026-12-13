@@ -1,24 +1,25 @@
+
 {
-  "name": "andre-barber",
+  "name": "andre-barber-backend",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Backend do projeto Andre Barber",
+  "main": "backend/src/server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node backend/src/server.js",
+    "dev": "nodemon backend/src/server.js"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/lealfs/andre-barber.git"
-  },
-  "keywords": [],
+  "keywords": [
+    "andre-barber",
+    "backend",
+    "nodejs",
+    "express",
+    "mysql"
+  ],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
-  "bugs": {
-    "url": "https://github.com/lealfs/andre-barber/issues"
-  },
-  "homepage": "https://github.com/lealfs/andre-barber#readme",
   "dependencies": {
+    "bcrypt": "^6.0.0",
     "bcryptjs": "^3.0.3",
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",
