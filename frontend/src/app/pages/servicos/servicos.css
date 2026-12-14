@@ -1,0 +1,325 @@
+
+/* CONFIGURAÇÕES GERAIS */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:host {
+  display: block;
+  width: 100%;
+  min-height: 100vh;
+  background: #101010;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+/* CABEÇALHO */
+.header {
+  width: 100%;
+  min-height: 85px;
+  padding: 15px 8%;
+  background: #080808;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 1px solid #292929;
+}
+
+.logo {
+  color: #fff;
+  text-decoration: none;
+  font-size: 23px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+.logo span {
+  color: #c9a45c;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+nav a {
+  color: #ddd;
+  text-decoration: none;
+  font-size: 13px;
+  transition: 0.3s;
+}
+
+nav a:hover,
+nav a.ativo {
+  color: #c9a45c;
+}
+
+/* TÍTULO */
+.titulo {
+  text-align: center;
+  padding: 85px 20px 55px;
+}
+
+.subtitulo {
+  color: #c9a45c;
+  font-size: 12px;
+  letter-spacing: 4px;
+  font-weight: bold;
+}
+
+.titulo h1 {
+  font-size: 42px;
+  margin: 18px 0;
+  letter-spacing: 2px;
+}
+
+.titulo h1 span {
+  color: #c9a45c;
+}
+
+.titulo p {
+  color: #aaa;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* CARDS DE SERVIÇOS */
+.servicos-container {
+  width: 100%;
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 0 25px 90px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.servico-card {
+  min-width: 0;
+  background: #191919;
+  border: 1px solid #303030;
+  transition: 0.3s;
+}
+
+.servico-card:hover {
+  transform: translateY(-7px);
+  border-color: #c9a45c;
+}
+
+.servico-imagem {
+  height: 230px;
+  background-size: cover;
+  background-position: center;
+}
+
+.corte {
+  background-image: url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=800');
+}
+
+.barba {
+  background-image: url('https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=800');
+}
+
+.combo {
+  background-image: url('https://images.unsplash.com/photo-1622287162716-f311baa1a2b8?w=800');
+}
+
+.servico-info {
+  padding: 25px;
+}
+
+.servico-info h2 {
+  color: #c9a45c;
+  font-size: 21px;
+  margin-bottom: 15px;
+}
+
+.servico-info p {
+  color: #aaa;
+  font-size: 14px;
+  line-height: 1.7;
+  min-height: 70px;
+}
+
+.detalhes {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 0;
+  margin-top: 10px;
+  border-top: 1px solid #333;
+}
+
+.detalhes span {
+  color: #aaa;
+  font-size: 13px;
+}
+
+.detalhes strong {
+  color: #c9a45c;
+  font-size: 17px;
+}
+
+.servico-info a,
+.chamada a {
+  display: block;
+  text-align: center;
+  background: #c9a45c;
+  color: #111;
+  text-decoration: none;
+  padding: 15px;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  transition: 0.3s;
+}
+
+.servico-info a:hover,
+.chamada a:hover {
+  background: #e0bd79;
+}
+
+/* CHAMADA PARA AGENDAMENTO */
+.chamada {
+  text-align: center;
+  background: #181818;
+  padding: 65px 20px;
+}
+
+.chamada h2 {
+  font-size: 27px;
+  margin-bottom: 15px;
+}
+
+.chamada p {
+  color: #aaa;
+  margin-bottom: 25px;
+  line-height: 1.6;
+}
+
+.chamada a {
+  width: 230px;
+  max-width: 100%;
+  margin: auto;
+}
+
+/* RODAPÉ */
+footer {
+  background: #080808;
+  text-align: center;
+  padding: 25px;
+  color: #777;
+  font-size: 11px;
+  letter-spacing: 1px;
+  line-height: 1.6;
+}
+
+/* TABLETS */
+@media (max-width: 850px) {
+  .servicos-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .header {
+    padding: 20px 5%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  nav {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px 20px;
+  }
+}
+
+/* CELULARES */
+@media (max-width: 600px) {
+  .servicos-container {
+    grid-template-columns: 1fr;
+    max-width: 450px;
+    padding: 0 20px 60px;
+    gap: 25px;
+  }
+
+  .header {
+    flex-direction: column;
+    padding: 22px 5%;
+    gap: 18px;
+  }
+
+  nav {
+    width: 100%;
+    justify-content: center;
+    gap: 14px 18px;
+  }
+
+  nav a {
+    font-size: 12px;
+  }
+
+  .titulo {
+    padding: 60px 18px 40px;
+  }
+
+  .titulo h1 {
+    font-size: 32px;
+  }
+
+  .titulo p {
+    font-size: 14px;
+  }
+
+  .servico-imagem {
+    height: 220px;
+  }
+
+  .servico-info {
+    padding: 22px;
+  }
+
+  .servico-info p {
+    min-height: auto;
+  }
+
+  .chamada {
+    padding: 55px 20px;
+  }
+
+  .chamada h2 {
+    font-size: 23px;
+    line-height: 1.4;
+  }
+}
+
+/* CELULARES PEQUENOS */
+@media (max-width: 380px) {
+  .logo {
+    font-size: 21px;
+  }
+
+  nav {
+    gap: 12px;
+  }
+
+  nav a {
+    font-size: 11px;
+  }
+
+  .titulo h1 {
+    font-size: 28px;
+  }
+
+  .servico-info h2 {
+    font-size: 19px;
+  }
+}

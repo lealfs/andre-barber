@@ -1,0 +1,84 @@
+
+<header class="navbar">
+  <a routerLink="/home" class="logo">
+    ANDRE<span>BARBER</span>
+  </a>
+
+  <a routerLink="/home" class="voltar">VOLTAR AO INÍCIO</a>
+</header>
+
+<main class="pagina-agendamentos">
+
+  <section class="titulo">
+    <span class="subtitle">ÁREA DO CLIENTE</span>
+    <h1>MEUS <span>AGENDAMENTOS</span></h1>
+    <p>Acompanhe seus horários e serviços agendados.</p>
+  </section>
+
+  <section class="conteudo">
+
+    <div class="topo-lista">
+      <h2>SEUS HORÁRIOS</h2>
+
+      <a routerLink="/agendamento" class="btn-novo">
+        + NOVO AGENDAMENTO
+      </a>
+    </div>
+
+    <div
+      class="agendamento-card"
+      *ngFor="let agendamento of agendamentos">
+
+      <div class="informacoes">
+
+        <span
+          class="status"
+          [ngClass]="{
+            'confirmado': agendamento.status === 'CONFIRMADO',
+            'pendente': agendamento.status === 'PENDENTE'
+          }">
+          {{ agendamento.status }}
+        </span>
+
+        <h3>{{ agendamento.servico }}</h3>
+
+        <p>Profissional: {{ agendamento.profissional }}</p>
+        <p>Data: {{ agendamento.data }}</p>
+        <p>Horário: {{ agendamento.horario }}</p>
+
+      </div>
+
+      <div class="detalhes">
+
+        <span>{{ agendamento.preco }}</span>
+
+        <button
+          type="button"
+          class="btn-cancelar"
+          (click)="cancelarAgendamento(agendamento.id)">
+          CANCELAR
+        </button>
+
+      </div>
+
+    </div>
+
+    <div
+      class="sem-agendamentos"
+      *ngIf="agendamentos.length === 0">
+
+      <h3>NENHUM AGENDAMENTO ENCONTRADO</h3>
+
+      <p>Você não possui horários agendados no momento.</p>
+
+      <a routerLink="/agendamento">AGENDAR AGORA</a>
+
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  © 2026 Andre Barber. Todos os direitos reservados.
+</footer>

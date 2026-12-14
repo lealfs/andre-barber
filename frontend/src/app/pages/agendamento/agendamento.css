@@ -1,0 +1,328 @@
+
+/* CONFIGURAÇÕES GERAIS */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:host {
+  display: block;
+  width: 100%;
+  min-height: 100vh;
+  background: #101010;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+/* CABEÇALHO */
+.navbar {
+  min-height: 85px;
+  padding: 15px 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 1px solid #292929;
+  background: #080808;
+}
+
+.logo {
+  color: #fff;
+  text-decoration: none;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+.logo span {
+  color: #c9a45c;
+}
+
+.voltar {
+  color: #c9a45c;
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 1px;
+  font-weight: bold;
+  transition: .3s;
+}
+
+.voltar:hover {
+  color: #e0bd79;
+}
+
+/* ÁREA DE AGENDAMENTO */
+.agendamento {
+  width: 100%;
+  padding: 65px 20px 90px;
+}
+
+.titulo {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.subtitle {
+  color: #c9a45c;
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+.titulo h1 {
+  font-size: 38px;
+  margin: 15px 0;
+  line-height: 1.2;
+}
+
+.titulo h1 span {
+  color: #c9a45c;
+}
+
+.titulo p {
+  color: #aaa;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* FORMULÁRIO */
+.form-container {
+  width: 100%;
+  max-width: 650px;
+  margin: auto;
+  padding: 40px;
+  background: #191919;
+  border: 1px solid #333;
+  border-radius: 8px;
+}
+
+.form-container h2 {
+  font-size: 16px;
+  letter-spacing: 2px;
+  color: #c9a45c;
+  margin: 10px 0 25px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 22px;
+}
+
+.campo label {
+  font-size: 13px;
+  margin-bottom: 9px;
+  color: #ddd;
+}
+
+.campo input,
+.campo select {
+  width: 100%;
+  min-width: 0;
+  padding: 14px;
+  background: #101010;
+  color: #fff;
+  border: 1px solid #383838;
+  border-radius: 4px;
+  outline: none;
+  font-size: 14px;
+  font-family: Arial, sans-serif;
+  transition: border-color .3s;
+}
+
+.campo input:focus,
+.campo select:focus {
+  border-color: #c9a45c;
+}
+
+.campo select option {
+  background: #191919;
+  color: #fff;
+}
+
+/* BOTÃO */
+.btn-confirmar {
+  width: 100%;
+  padding: 16px;
+  margin-top: 12px;
+  background: #c9a45c;
+  color: #111;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.btn-confirmar:hover {
+  background: #e0bd79;
+  transform: translateY(-2px);
+}
+
+/* MENSAGENS */
+.aviso {
+  color: #888;
+  font-size: 11px;
+  text-align: center;
+  margin-top: 18px;
+  line-height: 1.6;
+}
+
+.erro-formulario {
+  color: #ff7777;
+  font-size: 13px;
+  margin: 15px 0;
+  line-height: 1.5;
+}
+
+.erro-formulario[hidden] {
+  display: none;
+}
+
+.sucesso {
+  background: #18251b;
+  border: 1px solid #4b8756;
+  padding: 20px;
+  margin-top: 25px;
+  color: #fff;
+  border-radius: 4px;
+}
+
+.sucesso h3 {
+  color: #83c98e;
+  margin-bottom: 15px;
+}
+
+.sucesso p {
+  font-size: 14px;
+  margin: 8px 0;
+  line-height: 1.5;
+}
+
+.sucesso[hidden] {
+  display: none;
+}
+
+/* RODAPÉ */
+footer {
+  padding: 25px;
+  text-align: center;
+  border-top: 1px solid #292929;
+  color: #777;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* TABLETS */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 18px 5%;
+  }
+
+  .agendamento {
+    padding: 55px 20px 70px;
+  }
+
+  .form-container {
+    padding: 30px;
+  }
+
+  .titulo h1 {
+    font-size: 33px;
+  }
+}
+
+/* CELULARES */
+@media (max-width: 600px) {
+  .navbar {
+    min-height: 75px;
+    padding: 18px 5%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  .logo {
+    font-size: 21px;
+  }
+
+  .voltar {
+    font-size: 11px;
+  }
+
+  .agendamento {
+    padding: 45px 15px 60px;
+  }
+
+  .titulo {
+    margin-bottom: 30px;
+  }
+
+  .titulo h1 {
+    font-size: 29px;
+  }
+
+  .subtitle {
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  .titulo p {
+    font-size: 13px;
+  }
+
+  .form-container {
+    padding: 25px 18px;
+  }
+
+  .form-container h2 {
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+
+  .campo {
+    margin-bottom: 19px;
+  }
+
+  .campo input,
+  .campo select {
+    padding: 13px;
+    font-size: 14px;
+  }
+
+  .btn-confirmar {
+    padding: 15px 10px;
+    font-size: 11px;
+  }
+
+  .sucesso {
+    padding: 16px;
+  }
+
+  .sucesso p {
+    font-size: 13px;
+  }
+}
+
+/* CELULARES PEQUENOS */
+@media (max-width: 380px) {
+  .logo {
+    font-size: 19px;
+  }
+
+  .titulo h1 {
+    font-size: 25px;
+  }
+
+  .form-container {
+    padding: 22px 14px;
+  }
+
+  .btn-confirmar {
+    font-size: 10px;
+    letter-spacing: .5px;
+  }
+}
